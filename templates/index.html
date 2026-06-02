@@ -330,7 +330,13 @@
 
             <div class="loading" id="loading">
                 <div class="spinner"></div>
-                <p>Đang xử lý...</p>
+                <p id="loadingText">Đang xử lý...</p>
+                <div id="syncProgress" style="display: none; margin-top: 15px; text-align: left; background: #f8f9fa; padding: 15px; border-radius: 8px; max-height: 300px; overflow-y: auto;">
+                    <div style="margin-bottom: 10px; font-weight: bold; color: #667eea;">
+                        📊 Tiến trình: <span id="progressCount">0/0</span>
+                    </div>
+                    <div id="syncLog" style="font-size: 13px; line-height: 1.8; font-family: 'Courier New', monospace;"></div>
+                </div>
             </div>
 
             <!-- Kết quả -->
@@ -464,27 +470,58 @@
             showLoading(true);
             hideResult();
 
-            try {
-                const response = await fetch('/api/sync-all', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    }
-                });
+            // Hiển thị progress box
+            document.getElementById('loadingText').textContent = 'Đang đăng nhập và lấy danh sách...';
+            document.getElementById('syncProgress').style.display = 'block';
+            document.getElementById('syncLog').innerHTML = '';
 
-                const result = await response.json();
+            const eventSource = new EventSource('/api/sync-all-stream');
 
-                showLoading(false);
+            eventSource.onmessage = function(event) {
+                const data = JSON.parse(event.data);
 
-                if (result.success) {
-                    showAlert(`✅ ${result.message}`, 'success');
-                } else {
-                    showAlert(result.message || 'Có lỗi xảy ra', 'error');
+                if (data.type === 'init') {
+                    document.getElementById('loadingText').textContent = `Đã tìm thấy ${data.total} sinh viên. Đang xử lý...`;
+                    document.getElementById('progressCount').textContent = `0/${data.total}`;
                 }
-            } catch (error) {
+                else if (data.type === 'progress') {
+                    document.getElementById('progressCount').textContent = `${data.current}/${data.total}`;
+
+                    const logDiv = document.getElementById('syncLog');
+                    const logLine = document.createElement('div');
+
+                    if (data.status === 'processing') {
+                        logLine.innerHTML = `<span style="color: #ffc107;">⏳ [${data.current}/${data.total}] Đang xử lý: ${data.phone}</span>`;
+                    } else if (data.status === 'success') {
+                        logLine.innerHTML = `<span style="color: #28a745;">✓ [${data.current}/${data.total}] Đã lưu: ${data.phone}</span>`;
+                    } else if (data.status === 'error') {
+                        logLine.innerHTML = `<span style="color: #dc3545;">✗ [${data.current}/${data.total}] Lỗi: ${data.phone}</span>`;
+                    }
+
+                    logDiv.appendChild(logLine);
+                    // Auto scroll to bottom
+                    logDiv.scrollTop = logDiv.scrollHeight;
+                }
+                else if (data.type === 'complete') {
+                    eventSource.close();
+                    showLoading(false);
+                    showAlert(`✅ Hoàn thành! Đã sync ${data.total}/${data.processed} sinh viên`, 'success');
+                    document.getElementById('syncProgress').style.display = 'none';
+                }
+                else if (data.type === 'error') {
+                    eventSource.close();
+                    showLoading(false);
+                    showAlert('Lỗi: ' + data.message, 'error');
+                    document.getElementById('syncProgress').style.display = 'none';
+                }
+            };
+
+            eventSource.onerror = function(error) {
+                eventSource.close();
                 showLoading(false);
-                showAlert('Lỗi kết nối: ' + error.message, 'error');
-            }
+                showAlert('Lỗi kết nối: Không thể sync dữ liệu', 'error');
+                document.getElementById('syncProgress').style.display = 'none';
+            };
         }
 
         function displayResult(data, fromCache) {

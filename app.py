@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, render_template, request, jsonify, Response
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
@@ -161,8 +161,8 @@ def get_student_info(driver, phone):
         print(f"Get student info error: {str(e)}")
         return {'found': False, 'message': f'Lỗi: {str(e)}'}
 
-def sync_all_students(driver):
-    """Lấy tất cả thông tin sinh viên"""
+def sync_all_students_with_progress(driver):
+    """Lấy tất cả thông tin sinh viên - stream progress"""
     try:
         driver.get('https://qlts.donga.edu.vn/tscare/listdt')
 
@@ -194,13 +194,15 @@ def sync_all_students(driver):
             except:
                 continue
 
-        print(f"Tìm thấy {len(detail_links)} sinh viên. Bắt đầu sync...")
+        total = len(detail_links)
+        yield f"data: {json.dumps({'type': 'init', 'total': total})}\n\n"
 
         # Duyệt qua từng link để lấy chi tiết
         for idx, (phone, detail_url) in enumerate(detail_links, 1):
             try:
                 total_processed += 1
-                print(f"[{idx}/{len(detail_links)}] Đang xử lý: {phone}")
+
+                yield f"data: {json.dumps({'type': 'progress', 'current': idx, 'total': total, 'phone': phone, 'status': 'processing'})}\n\n"
 
                 driver.get(detail_url)
                 time.sleep(1)
@@ -210,7 +212,7 @@ def sync_all_students(driver):
                 link_tts = link_input.get_attribute('value')
                 student_id = link_tts.split('/t/')[-1]
 
-                # Password - sử dụng cách lấy tương tự như get_student_info
+                # Password
                 try:
                     parent = driver.find_element(By.XPATH, '//b[text()="Pass:"]/parent::*')
                     password_text = parent.text
@@ -242,21 +244,17 @@ def sync_all_students(driver):
                 save_data(students_data)
                 total_success += 1
 
-                print(f"  ✓ Đã lưu: {phone}")
+                yield f"data: {json.dumps({'type': 'progress', 'current': idx, 'total': total, 'phone': phone, 'status': 'success'})}\n\n"
 
             except Exception as e:
-                print(f"  ✗ Lỗi {phone}: {str(e)}")
+                yield f"data: {json.dumps({'type': 'progress', 'current': idx, 'total': total, 'phone': phone, 'status': 'error', 'error': str(e)})}\n\n"
                 continue
 
-        return {
-            'success': True,
-            'total': total_success,
-            'processed': total_processed,
-            'message': f'Đã sync thành công {total_success}/{total_processed} sinh viên'
-        }
+        yield f"data: {json.dumps({'type': 'complete', 'total': total_success, 'processed': total_processed})}\n\n"
 
     except Exception as e:
-        return {'success': False, 'message': f'Lỗi: {str(e)}'}
+        yield f"data: {json.dumps({'type': 'error', 'message': str(e)})}\n\n"
+
 
 @app.route('/')
 def index():
@@ -319,6 +317,37 @@ def search_student():
     finally:
         if driver:
             driver.quit()
+
+@app.route('/api/sync-all-stream')
+def sync_all_stream():
+    """Sync tất cả dữ liệu với progress stream"""
+    credentials = load_credentials()
+    if not credentials:
+        def error_gen():
+            yield f"data: {json.dumps({'type': 'error', 'message': 'Vui lòng cấu hình thông tin đăng nhập trước'})}\n\n"
+        return Response(error_gen(), mimetype='text/event-stream')
+
+    def generate():
+        driver = None
+        try:
+            driver = create_driver()
+
+            # Đăng nhập
+            if not login(driver, credentials['email'], credentials['password']):
+                yield f"data: {json.dumps({'type': 'error', 'message': 'Đăng nhập thất bại'})}\n\n"
+                return
+
+            # Stream progress
+            for data in sync_all_students_with_progress(driver):
+                yield data
+
+        except Exception as e:
+            yield f"data: {json.dumps({'type': 'error', 'message': str(e)})}\n\n"
+        finally:
+            if driver:
+                driver.quit()
+
+    return Response(generate(), mimetype='text/event-stream')
 
 @app.route('/api/sync-all', methods=['POST'])
 def sync_all():
