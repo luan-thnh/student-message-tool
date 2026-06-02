@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./credentials.json:/app/credentials.json
+      - ./students_data.json:/app/students_data.json
+    environment:
+      - FLASK_ENV=production
+    restart: unless-stopped
+    container_name: copy-message-tool

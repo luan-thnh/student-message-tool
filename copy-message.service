@@ -1,0 +1,21 @@
+[Unit]
+Description=Copy Message Tool - Student Lookup Service
+After=network.target
+
+[Service]
+Type=simple
+User=your-username
+Group=www-data
+WorkingDirectory=/home/your-username/copy-message
+Environment="PATH=/home/your-username/copy-message/venv/bin"
+ExecStart=/home/your-username/copy-message/venv/bin/gunicorn -w 2 -b 127.0.0.1:5000 --timeout 600 app:app
+Restart=always
+RestartSec=10
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=copy-message
+
+[Install]
+WantedBy=multi-user.target

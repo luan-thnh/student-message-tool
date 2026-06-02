@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tool Tra Cứu Sinh Viên - ĐH Đông Á</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .result-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .result-info {
+            margin-bottom: 15px;
+        }
+
+        .result-info strong {
+            color: #667eea;
+        }
+
+        .message-box {
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+            font-size: 14px;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .copy-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 8px 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .copy-button:hover {
+            background: #5568d3;
+        }
+
+        .copy-button.copied {
+            background: #28a745;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .credentials-status {
+            padding: 10px;
+            border-radius: 8px;
+            background: #d4edda;
+            color: #155724;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .toggle-section {
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toggle-section:hover {
+            color: #667eea;
+        }
+
+        .toggle-icon {
+            transition: transform 0.3s;
+        }
+
+        .toggle-icon.open {
+            transform: rotate(90deg);
+        }
+
+        .collapsible {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .collapsible.open {
+            max-height: 500px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .badge-cache {
+            background: #28a745;
+            color: white;
+        }
+
+        .badge-live {
+            background: #ffc107;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>🎓 Tool Tra Cứu Sinh Viên</h1>
+            <p class="subtitle">Trường Đại Học Đông Á</p>
+
+            <div class="credentials-status" id="credentialsStatus">
+                ✅ Đã lưu thông tin đăng nhập
+            </div>
+
+            <div id="alert" style="display: none;"></div>
+
+            <!-- Phần cấu hình đăng nhập -->
+            <div class="config-section">
+                <h2 class="toggle-section" onclick="toggleConfig()">
+                    <span class="toggle-icon" id="toggleIcon">▶</span>
+                    Cấu hình đăng nhập
+                </h2>
+                <div class="collapsible" id="configForm">
+                    <div class="form-group">
+                        <label for="email">Email đăng nhập:</label>
+                        <input type="email" id="email" placeholder="your-email@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Mật khẩu:</label>
+                        <input type="password" id="password" placeholder="Nhập mật khẩu">
+                    </div>
+                    <button class="btn btn-success" onclick="saveCredentials()">💾 Lưu thông tin đăng nhập</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phần tìm kiếm -->
+        <div class="card">
+            <h2>🔍 Tra cứu theo số điện thoại</h2>
+            <div class="form-group">
+                <label for="phoneNumber">Số điện thoại:</label>
+                <input type="text" id="phoneNumber" placeholder="Nhập số điện thoại (VD: 0379228730)">
+            </div>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="searchStudent()">🔍 Tìm kiếm</button>
+                <button class="btn btn-secondary" onclick="syncAll()">🔄 Sync All Data</button>
+            </div>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Đang xử lý...</p>
+            </div>
+
+            <!-- Kết quả -->
+            <div id="result" style="display: none;">
+                <div class="result-card">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">📋 Thông tin sinh viên</h3>
+                    <div class="result-info">
+                        <strong>Số điện thoại:</strong> <span id="resPhone"></span>
+                        <span class="badge badge-cache" id="cacheBadge" style="display: none;">Từ cache</span>
+                        <span class="badge badge-live" id="liveBadge" style="display: none;">Live data</span>
+                    </div>
+                    <div class="result-info">
+                        <strong>Link đăng ký:</strong> <a href="#" id="resLink" target="_blank"></a>
+                    </div>
+                    <div class="result-info">
+                        <strong>Mật khẩu:</strong> <span id="resPassword"></span>
+                    </div>
+                    <div class="result-info">
+                        <strong>Link Zalo:</strong> <a href="#" id="resZalo" target="_blank"></a>
+                    </div>
+                </div>
+
+                <div class="message-box">
+                    <button class="copy-button" id="copyBtn" onclick="copyMessage()">📋 Copy</button>
+                    <div id="messageContent"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Kiểm tra credentials khi load trang
+        window.onload = function() {
+            checkCredentials();
+        };
+
+        function toggleConfig() {
+            const form = document.getElementById('configForm');
+            const icon = document.getElementById('toggleIcon');
+            form.classList.toggle('open');
+            icon.classList.toggle('open');
+        }
+
+        async function checkCredentials() {
+            try {
+                const response = await fetch('/api/get-credentials');
+                const data = await response.json();
+
+                if (data.success) {
+                    document.getElementById('credentialsStatus').style.display = 'block';
+                    document.getElementById('email').value = data.credentials.email;
+                    document.getElementById('password').value = data.credentials.password;
+                }
+            } catch (error) {
+                console.error('Error checking credentials:', error);
+            }
+        }
+
+        async function saveCredentials() {
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+
+            if (!email || !password) {
+                showAlert('Vui lòng nhập đầy đủ email và mật khẩu', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/save-credentials', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showAlert('✅ Đã lưu thông tin đăng nhập thành công!', 'success');
+                    document.getElementById('credentialsStatus').style.display = 'block';
+                    toggleConfig();
+                } else {
+                    showAlert(data.message || 'Có lỗi xảy ra', 'error');
+                }
+            } catch (error) {
+                showAlert('Lỗi kết nối: ' + error.message, 'error');
+            }
+        }
+
+        async function searchStudent() {
+            const phone = document.getElementById('phoneNumber').value.trim();
+
+            if (!phone) {
+                showAlert('Vui lòng nhập số điện thoại', 'error');
+                return;
+            }
+
+            showLoading(true);
+            hideResult();
+
+            try {
+                const response = await fetch('/api/search', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ phone })
+                });
+
+                const result = await response.json();
+
+                showLoading(false);
+
+                if (result.success) {
+                    displayResult(result.data, result.from_cache);
+                } else {
+                    showAlert(result.message || 'Không tìm thấy thông tin', 'error');
+                }
+            } catch (error) {
+                showLoading(false);
+                showAlert('Lỗi kết nối: ' + error.message, 'error');
+            }
+        }
+
+        async function syncAll() {
+            if (!confirm('Bạn có chắc muốn sync tất cả dữ liệu? Quá trình này có thể mất vài phút.')) {
+                return;
+            }
+
+            showLoading(true);
+            hideResult();
+
+            try {
+                const response = await fetch('/api/sync-all', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const result = await response.json();
+
+                showLoading(false);
+
+                if (result.success) {
+                    showAlert(`✅ ${result.message}`, 'success');
+                } else {
+                    showAlert(result.message || 'Có lỗi xảy ra', 'error');
+                }
+            } catch (error) {
+                showLoading(false);
+                showAlert('Lỗi kết nối: ' + error.message, 'error');
+            }
+        }
+
+        function displayResult(data, fromCache) {
+            document.getElementById('resPhone').textContent = data.phone;
+            document.getElementById('resLink').textContent = data.link_tts;
+            document.getElementById('resLink').href = data.link_tts;
+            document.getElementById('resPassword').textContent = data.password;
+            document.getElementById('resZalo').textContent = data.zalo_link || 'Chưa có';
+            document.getElementById('resZalo').href = data.zalo_link || '#';
+
+            // Hiển thị badge
+            if (fromCache) {
+                document.getElementById('cacheBadge').style.display = 'inline-block';
+                document.getElementById('liveBadge').style.display = 'none';
+            } else {
+                document.getElementById('cacheBadge').style.display = 'none';
+                document.getElementById('liveBadge').style.display = 'inline-block';
+            }
+
+            // Tạo message template
+            const message = `Chào em,
+Cô đã nhận được đăng ký quan tâm của em đến Trường ĐH Đông Á. Cô có liên hệ qua số điện thoại nhưng chưa kết nối được.
+
+👉 Linkzalo ngành: ${data.zalo_link || '[Chưa có link zalo]'}
+
+👉 Đồng thời, em kiểm tra lại thông tin cá nhân đã đăng ký tại đây:
+
+
+${data.link_tts}
+     Pass: ${data.password}
+Ngoài ra: Chúc mừng em đã hoàn thành phiếu đăng ký xét tuyển & ghi danh học bổng! Hệ thống đã ghi nhận thông tin của em rồi. Em cứ yên tâm tập trung ôn tập thật tốt, sau khi có kết quả thi, chị sẽ liên hệ để hướng dẫn em cập nhật hồ sơ.
+https://xts.donga.edu.vn/dkhocbong/register
+Mọi thắc mắc về hồ sơ hoặc ngành học, em có thể nhắn tin trực tiếp tại đây nhé:
+
+
+Thân mến!`;
+
+            document.getElementById('messageContent').textContent = message;
+            document.getElementById('result').style.display = 'block';
+        }
+
+        function copyMessage() {
+            const messageContent = document.getElementById('messageContent').textContent;
+            const copyBtn = document.getElementById('copyBtn');
+
+            navigator.clipboard.writeText(messageContent).then(() => {
+                copyBtn.textContent = '✅ Đã copy';
+                copyBtn.classList.add('copied');
+
+                setTimeout(() => {
+                    copyBtn.textContent = '📋 Copy';
+                    copyBtn.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                showAlert('Không thể copy: ' + err.message, 'error');
+            });
+        }
+
+        function showAlert(message, type) {
+            const alert = document.getElementById('alert');
+            alert.className = `alert alert-${type}`;
+            alert.textContent = message;
+            alert.style.display = 'block';
+
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+
+        function hideResult() {
+            document.getElementById('result').style.display = 'none';
+        }
+
+        // Cho phép enter để tìm kiếm
+        document.getElementById('phoneNumber').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchStudent();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+╔═══════════════════════════════════════════════════════════════╗
+║   TOOL TRA CỨU SINH VIÊN - ĐH ĐÔNG Á                         ║
+║   Web Tool với Flask + Selenium                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+📦 CÀI ĐẶT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+$ bash setup.sh    # Tạo venv + cài packages
+$ bash run.sh      # Chạy server → http://localhost:5000
+
+✨ TÍNH NĂNG
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Tự động login vào hệ thống QLTS Đông Á
+✅ Tra cứu sinh viên theo số điện thoại
+✅ Tự động tạo message template
+✅ Copy message chỉ 1 click
+✅ Sync toàn bộ dữ liệu → Lưu vào JSON
+✅ Tìm kiếm nhanh từ cache
+
+🔄 CÁCH DÙNG
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Cấu hình email/password (chỉ 1 lần)
+2. Click "Sync All Data" (khuyến nghị - chỉ 1 lần)
+3. Nhập số điện thoại → Tìm kiếm
+4. Click "Copy" → Paste vào Zalo
+
+📁 FILES QUAN TRỌNG
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+app.py                 → Backend Flask + Selenium
+templates/index.html   → Giao diện web
+students_data.json     → Cache dữ liệu sinh viên (tự động tạo)
+credentials.json       → Lưu thông tin đăng nhập (tự động tạo)
+requirements.txt       → Python dependencies
+setup.sh              → Script cài đặt
+run.sh                → Script chạy app
+
+📖 TÀI LIỆU
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+README.md       → Hướng dẫn chi tiết
+QUICKSTART.md   → Hướng dẫn nhanh
+STRUCTURE.md    → Cấu trúc dự án
+
+💡 LƯU Ý
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚠️ Sync All sẽ lưu từng sinh viên vào JSON ngay khi lấy được
+⚠️ Không cần chờ hết mới tạo file
+⚠️ Nếu bị ngắt giữa chừng, dữ liệu đã lấy vẫn được lưu
+⚠️ credentials.json chứa password → Không commit lên Git
