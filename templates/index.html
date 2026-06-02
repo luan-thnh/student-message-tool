@@ -1,551 +1,987 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tool Tra Cứu Sinh Viên - ĐH Đông Á</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 20px;
-        }
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-        }
+      .container {
+        max-width: 900px;
+        margin: 0 auto;
+      }
 
-        .card {
-            background: white;
-            border-radius: 15px;
-            padding: 30px;
-            margin-bottom: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-        }
+      .card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
 
-        h1 {
-            color: #333;
-            margin-bottom: 10px;
-            text-align: center;
-        }
+      h1 {
+        color: #333;
+        margin-bottom: 10px;
+        text-align: center;
+      }
 
-        h2 {
-            color: #667eea;
-            margin-bottom: 20px;
-            font-size: 20px;
-        }
+      h2 {
+        color: #667eea;
+        margin-bottom: 20px;
+        font-size: 20px;
+      }
 
-        .subtitle {
-            text-align: center;
-            color: #666;
-            margin-bottom: 30px;
-        }
+      .subtitle {
+        text-align: center;
+        color: #666;
+        margin-bottom: 30px;
+      }
 
-        .form-group {
-            margin-bottom: 20px;
-        }
+      .form-group {
+        margin-bottom: 20px;
+      }
 
-        label {
-            display: block;
-            margin-bottom: 8px;
-            color: #333;
-            font-weight: 600;
-        }
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+        font-weight: 600;
+      }
 
-        input[type="text"],
-        input[type="email"],
-        input[type="password"] {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            font-size: 16px;
-            transition: border-color 0.3s;
-        }
+      input[type='text'],
+      input[type='email'],
+      input[type='password'] {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: border-color 0.3s;
+      }
 
-        input[type="text"]:focus,
-        input[type="email"]:focus,
-        input[type="password"]:focus {
-            outline: none;
-            border-color: #667eea;
-        }
+      input[type='text']:focus,
+      input[type='email']:focus,
+      input[type='password']:focus {
+        outline: none;
+        border-color: #667eea;
+      }
 
-        .btn {
-            padding: 12px 30px;
-            border: none;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-        }
+      .btn {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
 
-        .btn-primary {
-            background: #667eea;
-            color: white;
-        }
+      .btn-primary {
+        background: #667eea;
+        color: white;
+      }
 
-        .btn-primary:hover {
-            background: #5568d3;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-        }
+      .btn-primary:hover {
+        background: #5568d3;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+      }
 
-        .btn-success {
-            background: #28a745;
-            color: white;
-        }
+      .btn-success {
+        background: #28a745;
+        color: white;
+      }
 
-        .btn-success:hover {
-            background: #218838;
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
-        }
+      .btn-success:hover {
+        background: #218838;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+      }
 
-        .btn-secondary {
-            background: #6c757d;
-            color: white;
-        }
+      .btn-secondary {
+        background: #6c757d;
+        color: white;
+      }
 
-        .btn-secondary:hover {
-            background: #5a6268;
-        }
+      .btn-secondary:hover {
+        background: #5a6268;
+      }
 
-        .btn:disabled {
-            background: #ccc;
-            cursor: not-allowed;
-            transform: none;
-        }
+      .btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        transform: none;
+      }
 
-        .button-group {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
+      .button-group {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
 
-        .alert {
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
+      .alert {
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+      }
 
-        .alert-success {
-            background: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
+      .alert-success {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
 
-        .alert-error {
-            background: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
+      .alert-error {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
 
-        .alert-info {
-            background: #d1ecf1;
-            color: #0c5460;
-            border: 1px solid #bee5eb;
-        }
+      .alert-info {
+        background: #d1ecf1;
+        color: #0c5460;
+        border: 1px solid #bee5eb;
+      }
 
-        .result-card {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 10px;
-            margin-top: 20px;
-        }
+      .result-card {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 10px;
+        margin-top: 20px;
+      }
 
-        .result-info {
-            margin-bottom: 15px;
-        }
+      .result-info {
+        margin-bottom: 15px;
+      }
 
-        .result-info strong {
-            color: #667eea;
-        }
+      .result-info strong {
+        color: #667eea;
+      }
 
-        .message-box {
-            background: white;
-            border: 2px solid #667eea;
-            border-radius: 10px;
-            padding: 20px;
-            margin-top: 20px;
-            white-space: pre-wrap;
-            font-size: 14px;
-            line-height: 1.8;
-            position: relative;
-        }
+      .message-box {
+        background: white;
+        border: 2px solid #667eea;
+        border-radius: 10px;
+        padding: 20px;
+        margin-top: 20px;
+        white-space: pre-wrap;
+        font-size: 14px;
+        line-height: 1.8;
+        position: relative;
+      }
 
-        .copy-button {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            padding: 8px 20px;
-            background: #667eea;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: 600;
-        }
+      .copy-button {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        padding: 8px 20px;
+        background: #667eea;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 600;
+      }
 
-        .copy-button:hover {
-            background: #5568d3;
-        }
+      .copy-button:hover {
+        background: #5568d3;
+      }
 
-        .copy-button.copied {
-            background: #28a745;
-        }
+      .copy-button.copied {
+        background: #28a745;
+      }
 
-        .loading {
-            display: none;
-            text-align: center;
-            padding: 20px;
-        }
+      .loading {
+        display: none;
+        text-align: center;
+        padding: 20px;
+      }
 
-        .spinner {
-            border: 4px solid #f3f3f3;
-            border-top: 4px solid #667eea;
-            border-radius: 50%;
-            width: 40px;
-            height: 40px;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 10px;
-        }
+      .spinner {
+        border: 4px solid #f3f3f3;
+        border-top: 4px solid #667eea;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        animation: spin 1s linear infinite;
+        margin: 0 auto 10px;
+      }
 
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
         }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
 
-        .credentials-status {
-            padding: 10px;
-            border-radius: 8px;
-            background: #d4edda;
-            color: #155724;
-            margin-bottom: 20px;
-            display: none;
-        }
+      .credentials-status {
+        padding: 10px;
+        border-radius: 8px;
+        background: #d4edda;
+        color: #155724;
+        margin-bottom: 20px;
+        display: none;
+      }
 
-        .toggle-section {
-            cursor: pointer;
-            user-select: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+      .toggle-section {
+        cursor: pointer;
+        user-select: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
 
-        .toggle-section:hover {
-            color: #667eea;
-        }
+      .toggle-section:hover {
+        color: #667eea;
+      }
 
-        .toggle-icon {
-            transition: transform 0.3s;
-        }
+      .toggle-icon {
+        transition: transform 0.3s;
+      }
 
-        .toggle-icon.open {
-            transform: rotate(90deg);
-        }
+      .toggle-icon.open {
+        transform: rotate(90deg);
+      }
 
-        .collapsible {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease-out;
-        }
+      .collapsible {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+      }
 
-        .collapsible.open {
-            max-height: 500px;
-        }
+      .collapsible.open {
+        max-height: 500px;
+      }
 
-        .badge {
-            display: inline-block;
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 600;
-            margin-left: 10px;
-        }
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        margin-left: 10px;
+      }
 
-        .badge-cache {
-            background: #28a745;
-            color: white;
-        }
+      .badge-cache {
+        background: #28a745;
+        color: white;
+      }
 
-        .badge-live {
-            background: #ffc107;
-            color: #333;
-        }
+      .badge-live {
+        background: #ffc107;
+        color: #333;
+      }
+
+      /* Table styles */
+      .students-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .students-table thead {
+        background: #667eea;
+        color: white;
+      }
+
+      .students-table th,
+      .students-table td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .students-table th {
+        font-weight: 600;
+        font-size: 14px;
+      }
+
+      .students-table td {
+        font-size: 14px;
+      }
+
+      .students-table tbody tr:hover {
+        background: #f8f9fa;
+      }
+
+      .students-table tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      .btn-small {
+        padding: 6px 12px;
+        font-size: 13px;
+        border-radius: 6px;
+        margin-right: 5px;
+      }
+
+      .btn-info {
+        background: #17a2b8;
+        color: white;
+        border: none;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-info:hover {
+        background: #138496;
+      }
+
+      .table-container {
+        max-height: 500px;
+        overflow-y: auto;
+        border-radius: 8px;
+        border: 1px solid #e0e0e0;
+      }
+
+      .filter-box {
+        margin-bottom: 15px;
+      }
+
+      .filter-box input {
+        width: 100%;
+        max-width: 400px;
+      }
+
+      /* Modal styles */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+      }
+
+      .modal-content {
+        background-color: white;
+        margin: 5% auto;
+        padding: 30px;
+        border-radius: 15px;
+        width: 80%;
+        max-width: 800px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .modal-close {
+        font-size: 28px;
+        font-weight: bold;
+        color: #999;
+        cursor: pointer;
+      }
+
+      .modal-close:hover {
+        color: #333;
+      }
+
+      .modal textarea {
+        width: 100%;
+        min-height: 300px;
+        padding: 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        font-family: 'Courier New', monospace;
+        font-size: 13px;
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <div class="container">
-        <div class="card">
-            <h1>🎓 Tool Tra Cứu Sinh Viên</h1>
-            <p class="subtitle">Trường Đại Học Đông Á</p>
+      <div class="card">
+        <h1>🎓 Tool Tra Cứu Sinh Viên</h1>
+        <p class="subtitle">Trường Đại Học Đông Á</p>
 
-            <div class="credentials-status" id="credentialsStatus">
-                ✅ Đã lưu thông tin đăng nhập
-            </div>
+        <div class="credentials-status" id="credentialsStatus">✅ Đã lưu thông tin đăng nhập</div>
 
-            <div id="alert" style="display: none;"></div>
+        <div id="alert" style="display: none"></div>
 
-            <!-- Phần cấu hình đăng nhập -->
-            <div class="config-section">
-                <h2 class="toggle-section" onclick="toggleConfig()">
-                    <span class="toggle-icon" id="toggleIcon">▶</span>
-                    Cấu hình đăng nhập
-                </h2>
-                <div class="collapsible" id="configForm">
-                    <div class="form-group">
-                        <label for="email">Email đăng nhập:</label>
-                        <input type="email" id="email" placeholder="your-email@example.com">
-                    </div>
-                    <div class="form-group">
-                        <label for="password">Mật khẩu:</label>
-                        <input type="password" id="password" placeholder="Nhập mật khẩu">
-                    </div>
-                    <button class="btn btn-success" onclick="saveCredentials()">💾 Lưu thông tin đăng nhập</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Phần tìm kiếm -->
-        <div class="card">
-            <h2>🔍 Tra cứu theo số điện thoại</h2>
+        <!-- Phần cấu hình đăng nhập -->
+        <div class="config-section">
+          <h2 class="toggle-section" onclick="toggleConfig()">
+            <span class="toggle-icon" id="toggleIcon">▶</span>
+            Cấu hình đăng nhập
+          </h2>
+          <div class="collapsible" id="configForm">
             <div class="form-group">
-                <label for="phoneNumber">Số điện thoại:</label>
-                <input type="text" id="phoneNumber" placeholder="Nhập số điện thoại (VD: 0379228730)">
+              <label for="email">Email đăng nhập:</label>
+              <input type="email" id="email" placeholder="your-email@example.com" />
             </div>
-            <div class="button-group">
-                <button class="btn btn-primary" onclick="searchStudent()">🔍 Tìm kiếm</button>
-                <button class="btn btn-secondary" onclick="syncAll()">🔄 Sync All Data</button>
+            <div class="form-group">
+              <label for="password">Mật khẩu:</label>
+              <input type="password" id="password" placeholder="Nhập mật khẩu" />
             </div>
-
-            <div class="loading" id="loading">
-                <div class="spinner"></div>
-                <p id="loadingText">Đang xử lý...</p>
-                <div id="syncProgress" style="display: none; margin-top: 15px; text-align: left; background: #f8f9fa; padding: 15px; border-radius: 8px; max-height: 300px; overflow-y: auto;">
-                    <div style="margin-bottom: 10px; font-weight: bold; color: #667eea;">
-                        📊 Tiến trình: <span id="progressCount">0/0</span>
-                    </div>
-                    <div id="syncLog" style="font-size: 13px; line-height: 1.8; font-family: 'Courier New', monospace;"></div>
-                </div>
-            </div>
-
-            <!-- Kết quả -->
-            <div id="result" style="display: none;">
-                <div class="result-card">
-                    <h3 style="color: #667eea; margin-bottom: 15px;">📋 Thông tin sinh viên</h3>
-                    <div class="result-info">
-                        <strong>Số điện thoại:</strong> <span id="resPhone"></span>
-                        <span class="badge badge-cache" id="cacheBadge" style="display: none;">Từ cache</span>
-                        <span class="badge badge-live" id="liveBadge" style="display: none;">Live data</span>
-                    </div>
-                    <div class="result-info">
-                        <strong>Link đăng ký:</strong> <a href="#" id="resLink" target="_blank"></a>
-                    </div>
-                    <div class="result-info">
-                        <strong>Mật khẩu:</strong> <span id="resPassword"></span>
-                    </div>
-                    <div class="result-info">
-                        <strong>Link Zalo:</strong> <a href="#" id="resZalo" target="_blank"></a>
-                    </div>
-                </div>
-
-                <div class="message-box">
-                    <button class="copy-button" id="copyBtn" onclick="copyMessage()">📋 Copy</button>
-                    <div id="messageContent"></div>
-                </div>
-            </div>
+            <button class="btn btn-success" onclick="saveCredentials()">💾 Lưu thông tin đăng nhập</button>
+          </div>
         </div>
+      </div>
+
+      <!-- Phần danh sách sinh viên -->
+      <div class="card">
+        <p>Đã kết bạn và nhắn Zalo cho thí sinh, hiện đang chờ phản hồi.</p>
+        <h2>📋 Danh sách sinh viên</h2>
+
+        <div class="button-group" style="margin-bottom: 15px">
+          <button class="btn btn-success" onclick="document.getElementById('jsonFileInput').click()">
+            📁 Import JSON
+          </button>
+          <button class="btn btn-info" onclick="showHtmlImportModal()">📝 Parse HTML Table</button>
+          <input type="file" id="jsonFileInput" accept=".json" style="display: none" onchange="importJsonFile(event)" />
+        </div>
+
+        <div class="filter-box">
+          <input
+            type="text"
+            id="filterInput"
+            placeholder="🔍 Tìm kiếm theo SĐT, tên, mã SV..."
+            onkeyup="filterTable()"
+          />
+        </div>
+
+        <div id="studentsCount" style="margin-bottom: 10px; color: #666; font-size: 14px">
+          Tổng: <strong id="totalStudents">0</strong> sinh viên
+        </div>
+
+        <div class="table-container">
+          <table class="students-table" id="studentsTable">
+            <thead>
+              <tr>
+                <th>STT</th>
+                <th>Tên</th>
+                <th>SĐT</th>
+                <th>Mã SV</th>
+                <th>Password</th>
+                <th>Hành động</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody">
+              <tr>
+                <td colspan="6" style="text-align: center; padding: 40px; color: #999">
+                  Chưa có dữ liệu. Click "🔄 Sync All Data" để lấy dữ liệu.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Phần tìm kiếm -->
+      <div class="card">
+        <h2>🔍 Tra cứu theo số điện thoại</h2>
+        <div class="form-group">
+          <label for="phoneNumber">Số điện thoại:</label>
+          <input type="text" id="phoneNumber" placeholder="Nhập số điện thoại (VD: 0379228730)" />
+        </div>
+        <div class="button-group">
+          <button class="btn btn-primary" onclick="searchStudent()">🔍 Tìm kiếm</button>
+          <button class="btn btn-secondary" onclick="syncAll()">🔄 Sync All Data</button>
+        </div>
+
+        <div class="loading" id="loading">
+          <div class="spinner"></div>
+          <p id="loadingText">Đang xử lý...</p>
+          <div
+            id="syncProgress"
+            style="
+              display: none;
+              margin-top: 15px;
+              text-align: left;
+              background: #f8f9fa;
+              padding: 15px;
+              border-radius: 8px;
+              max-height: 300px;
+              overflow-y: auto;
+            "
+          >
+            <div style="margin-bottom: 10px; font-weight: bold; color: #667eea">
+              📊 Tiến trình: <span id="progressCount">0/0</span>
+            </div>
+            <div id="syncLog" style="font-size: 13px; line-height: 1.8; font-family: 'Courier New', monospace"></div>
+          </div>
+        </div>
+
+        <!-- Kết quả -->
+        <div id="result" style="display: none">
+          <div class="result-card">
+            <h3 style="color: #667eea; margin-bottom: 15px">📋 Thông tin sinh viên</h3>
+            <div class="result-info">
+              <strong>Số điện thoại:</strong> <span id="resPhone"></span>
+              <span class="badge badge-cache" id="cacheBadge" style="display: none">Từ cache</span>
+              <span class="badge badge-live" id="liveBadge" style="display: none">Live data</span>
+            </div>
+            <div class="result-info"><strong>Link đăng ký:</strong> <a href="#" id="resLink" target="_blank"></a></div>
+            <div class="result-info"><strong>Mật khẩu:</strong> <span id="resPassword"></span></div>
+            <div class="result-info"><strong>Link Zalo:</strong> <a href="#" id="resZalo" target="_blank"></a></div>
+          </div>
+
+          <div class="message-box">
+            <button class="copy-button" id="copyBtn" onclick="copyMessage()">📋 Copy</button>
+            <div id="messageContent"></div>
+            <p>Đã kết bạn và nhắn Zalo cho thí sinh, hiện đang chờ phản hồi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Parse HTML -->
+    <div id="htmlImportModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>📝 Parse HTML Table</h2>
+          <span class="modal-close" onclick="closeHtmlImportModal()">&times;</span>
+        </div>
+        <p style="color: #666; margin-bottom: 15px">
+          Paste HTML table từ trang web (các thẻ &lt;tr&gt;...&lt;/tr&gt;):
+        </p>
+        <textarea id="htmlInput" placeholder="<tr>...</tr>"></textarea>
+        <div class="button-group" style="margin-top: 15px">
+          <button class="btn btn-primary" onclick="parseHtmlTable()">🔄 Parse và Import</button>
+          <button class="btn btn-secondary" onclick="closeHtmlImportModal()">Đóng</button>
+        </div>
+      </div>
     </div>
 
     <script>
-        // Kiểm tra credentials khi load trang
-        window.onload = function() {
-            checkCredentials();
+      // Kiểm tra credentials khi load trang
+      window.onload = function () {
+        checkCredentials();
+        loadStudentsList();
+      };
+
+      // Load danh sách sinh viên
+      async function loadStudentsList() {
+        try {
+          const response = await fetch('/api/get-students-list');
+          const data = await response.json();
+
+          if (data.success && data.students.length > 0) {
+            displayStudentsTable(data.students);
+          }
+        } catch (error) {
+          console.error('Error loading students list:', error);
+        }
+      }
+
+      // Import JSON file
+      async function importJsonFile(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = async function (e) {
+          try {
+            const jsonData = JSON.parse(e.target.result);
+
+            // Send to server
+            const response = await fetch('/api/import-json', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({ data: jsonData }),
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+              showAlert(`✅ Đã import thành công ${result.count} sinh viên!`, 'success');
+              loadStudentsList();
+            } else {
+              showAlert('Lỗi: ' + result.message, 'error');
+            }
+          } catch (error) {
+            showAlert('Lỗi parse JSON: ' + error.message, 'error');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      // Show HTML import modal
+      function showHtmlImportModal() {
+        document.getElementById('htmlImportModal').style.display = 'block';
+      }
+
+      function closeHtmlImportModal() {
+        document.getElementById('htmlImportModal').style.display = 'none';
+        document.getElementById('htmlInput').value = '';
+      }
+
+      // Parse HTML table
+      async function parseHtmlTable() {
+        const htmlInput = document.getElementById('htmlInput').value.trim();
+
+        if (!htmlInput) {
+          showAlert('Vui lòng paste HTML table', 'error');
+          return;
+        }
+
+        try {
+          // Parse HTML
+          const parser = new DOMParser();
+          const doc = parser.parseFromString('<table><tbody>' + htmlInput + '</tbody></table>', 'text/html');
+          const rows = doc.querySelectorAll('tr');
+
+          const students = [];
+
+          rows.forEach((row) => {
+            const cells = row.querySelectorAll('td');
+            if (cells.length < 7) return; // Skip if not enough cells
+
+            // Extract data theo cấu trúc HTML bạn cung cấp
+            const name = cells[2].querySelector('a')?.textContent.trim() || '';
+            const phone = cells[3].textContent.trim();
+            const major = cells[6].textContent.trim();
+            const school = cells[8].textContent.trim();
+
+            // Tạo link TTS từ href
+            const linkElement = cells[2].querySelector('a');
+            const href = linkElement?.getAttribute('href') || '';
+            const idMatch = href.match(/idts=(\d+)/);
+            const studentId = idMatch ? idMatch[1] : '';
+            const linkTts = studentId ? `https://xts.donga.edu.vn/t/${studentId}` : '';
+
+            if (phone && name) {
+              students.push({
+                phone: phone,
+                name: name,
+                student_id: studentId,
+                link_tts: linkTts,
+                password: '',
+                zalo_link: '',
+                major: major,
+                school: school,
+              });
+            }
+          });
+
+          if (students.length === 0) {
+            showAlert('Không tìm thấy dữ liệu hợp lệ trong HTML', 'error');
+            return;
+          }
+
+          // Send to server
+          const response = await fetch('/api/import-json', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ data: students }),
+          });
+
+          const result = await response.json();
+
+          if (result.success) {
+            showAlert(`✅ Đã parse và import thành công ${result.count} sinh viên!`, 'success');
+            closeHtmlImportModal();
+            loadStudentsList();
+          } else {
+            showAlert('Lỗi: ' + result.message, 'error');
+          }
+        } catch (error) {
+          showAlert('Lỗi parse HTML: ' + error.message, 'error');
+          console.error(error);
+        }
+      }
+
+      function displayStudentsTable(students) {
+        const tbody = document.getElementById('studentsTableBody');
+        document.getElementById('totalStudents').textContent = students.length;
+
+        if (students.length === 0) {
+          tbody.innerHTML =
+            '<tr><td colspan="6" style="text-align: center; padding: 40px; color: #999;">Chưa có dữ liệu.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = students
+          .map(
+            (student, index) => `
+          <tr>
+            <td>${index + 1}</td>
+            <td>${student.name || 'Chưa có'}</td>
+            <td>${student.phone || ''}</td>
+            <td>${student.student_id || ''}</td>
+            <td>${student.password || ''}</td>
+            <td>
+              <button class="btn btn-primary btn-small" onclick='copyStudentMessage(event, ${JSON.stringify(student)})'>📋 Copy</button>
+              <a href="${student.link_tts || '#'}" target="_blank" class="btn btn-info btn-small">✏️ Sửa</a>
+            </td>
+          </tr>
+        `,
+          )
+          .join('');
+      }
+
+      function filterTable() {
+        const input = document.getElementById('filterInput');
+        const filter = input.value.toLowerCase();
+        const table = document.getElementById('studentsTable');
+        const tbody = table.getElementsByTagName('tbody')[0];
+        const rows = tbody.getElementsByTagName('tr');
+
+        let visibleCount = 0;
+        for (let i = 0; i < rows.length; i++) {
+          const cells = rows[i].getElementsByTagName('td');
+          let found = false;
+
+          for (let j = 0; j < cells.length; j++) {
+            const cellText = cells[j].textContent || cells[j].innerText;
+            if (cellText.toLowerCase().indexOf(filter) > -1) {
+              found = true;
+              break;
+            }
+          }
+
+          if (found) {
+            rows[i].style.display = '';
+            visibleCount++;
+          } else {
+            rows[i].style.display = 'none';
+          }
+        }
+      }
+
+      function copyStudentMessage(event, student) {
+        const button = event.target;
+        const originalText = button.textContent;
+        const originalBg = button.style.background;
+
+        const message = `Chào em,
+Thầy là thầy Luân khoa CNTT trường ĐH Đông Á đã nhận được đăng ký quan tâm của em đến Trường ĐH Đông Á. Thầy có liên hệ qua số điện thoại nhưng chưa kết nối được.
+
+👉 Link zalo ngành: ${student.zalo_link || '[Chưa có link zalo]'}
+
+👉 Đồng thời, em kiểm tra lại thông tin cá nhân đã đăng ký tại đây:
+
+
+${student.link_tts}
+     Pass: ${student.password}
+Ngoài ra: Chúc mừng em đã hoàn thành phiếu đăng ký xét tuyển & ghi danh học bổng! Hệ thống đã ghi nhận thông tin của em rồi. Em cứ yên tâm tập trung ôn tập thật tốt, sau khi có kết quả thi, chị sẽ liên hệ để hướng dẫn em cập nhật hồ sơ.
+https://xts.donga.edu.vn/dkhocbong/register
+Mọi thắc mắc về hồ sơ hoặc ngành học, em có thể nhắn tin trực tiếp tại đây nhé:
+
+=>>>Ngoài ra, em có thể truy cập website của Khoa để tìm hiểu thêm về chương trình đào tạo và các hoạt động ngành CNTT trường Đông Á nhé. https://cntt.donga.edu.vn/
+
+Thân mến!`;
+
+        navigator.clipboard
+          .writeText(message)
+          .then(() => {
+            // Thay đổi button
+            button.textContent = '✅ Đã copy';
+            button.style.background = '#28a745';
+
+            setTimeout(() => {
+              button.textContent = originalText;
+              button.style.background = originalBg;
+            }, 2000);
+          })
+          .catch((err) => {
+            showAlert('Không thể copy: ' + err.message, 'error');
+          });
+      }
+
+      function toggleConfig() {
+        const form = document.getElementById('configForm');
+        const icon = document.getElementById('toggleIcon');
+        form.classList.toggle('open');
+        icon.classList.toggle('open');
+      }
+
+      async function checkCredentials() {
+        try {
+          const response = await fetch('/api/get-credentials');
+          const data = await response.json();
+
+          if (data.success) {
+            document.getElementById('credentialsStatus').style.display = 'block';
+            document.getElementById('email').value = data.credentials.email;
+            document.getElementById('password').value = data.credentials.password;
+          }
+        } catch (error) {
+          console.error('Error checking credentials:', error);
+        }
+      }
+
+      async function saveCredentials() {
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value.trim();
+
+        if (!email || !password) {
+          showAlert('Vui lòng nhập đầy đủ email và mật khẩu', 'error');
+          return;
+        }
+
+        try {
+          const response = await fetch('/api/save-credentials', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ email, password }),
+          });
+
+          const data = await response.json();
+
+          if (data.success) {
+            showAlert('✅ Đã lưu thông tin đăng nhập thành Thầyng!', 'success');
+            document.getElementById('credentialsStatus').style.display = 'block';
+            toggleConfig();
+          } else {
+            showAlert(data.message || 'Có lỗi xảy ra', 'error');
+          }
+        } catch (error) {
+          showAlert('Lỗi kết nối: ' + error.message, 'error');
+        }
+      }
+
+      async function searchStudent() {
+        const phone = document.getElementById('phoneNumber').value.trim();
+
+        if (!phone) {
+          showAlert('Vui lòng nhập số điện thoại', 'error');
+          return;
+        }
+
+        showLoading(true);
+        hideResult();
+
+        try {
+          const response = await fetch('/api/search', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ phone }),
+          });
+
+          const result = await response.json();
+
+          showLoading(false);
+
+          if (result.success) {
+            displayResult(result.data, result.from_cache);
+          } else {
+            showAlert(result.message || 'Không tìm thấy thông tin', 'error');
+          }
+        } catch (error) {
+          showLoading(false);
+          showAlert('Lỗi kết nối: ' + error.message, 'error');
+        }
+      }
+
+      async function syncAll() {
+        if (!confirm('Bạn có chắc muốn sync tất cả dữ liệu? Quá trình này có thể mất vài phút.')) {
+          return;
+        }
+
+        showLoading(true);
+        hideResult();
+
+        // Hiển thị progress box
+        document.getElementById('loadingText').textContent = 'Đang đăng nhập và lấy danh sách...';
+        document.getElementById('syncProgress').style.display = 'block';
+        document.getElementById('syncLog').innerHTML = '';
+
+        const eventSource = new EventSource('/api/sync-all-stream');
+
+        eventSource.onmessage = function (event) {
+          const data = JSON.parse(event.data);
+
+          if (data.type === 'init') {
+            document.getElementById('loadingText').textContent = `Đã tìm thấy ${data.total} sinh viên. Đang xử lý...`;
+            document.getElementById('progressCount').textContent = `0/${data.total}`;
+          } else if (data.type === 'progress') {
+            document.getElementById('progressCount').textContent = `${data.current}/${data.total}`;
+
+            const logDiv = document.getElementById('syncLog');
+            const logLine = document.createElement('div');
+
+            if (data.status === 'processing') {
+              logLine.innerHTML = `<span style="color: #ffc107;">⏳ [${data.current}/${data.total}] Đang xử lý: ${data.phone}</span>`;
+            } else if (data.status === 'success') {
+              logLine.innerHTML = `<span style="color: #28a745;">✓ [${data.current}/${data.total}] Đã lưu: ${data.phone}</span>`;
+            } else if (data.status === 'skipped') {
+              logLine.innerHTML = `<span style="color: #17a2b8;">⊘ [${data.current}/${data.total}] Đã có: ${data.phone}</span>`;
+            } else if (data.status === 'error') {
+              logLine.innerHTML = `<span style="color: #dc3545;">✗ [${data.current}/${data.total}] Lỗi: ${data.phone}</span>`;
+            }
+
+            logDiv.appendChild(logLine);
+            // Auto scroll to bottom
+            logDiv.scrollTop = logDiv.scrollHeight;
+          } else if (data.type === 'complete') {
+            eventSource.close();
+            showLoading(false);
+            showAlert(`✅ Hoàn thành! Đã sync ${data.total}/${data.processed} sinh viên`, 'success');
+            document.getElementById('syncProgress').style.display = 'none';
+            // Reload danh sách sinh viên
+            loadStudentsList();
+          } else if (data.type === 'error') {
+            eventSource.close();
+            showLoading(false);
+            showAlert('Lỗi: ' + data.message, 'error');
+            document.getElementById('syncProgress').style.display = 'none';
+          }
         };
 
-        function toggleConfig() {
-            const form = document.getElementById('configForm');
-            const icon = document.getElementById('toggleIcon');
-            form.classList.toggle('open');
-            icon.classList.toggle('open');
+        eventSource.onerror = function (error) {
+          eventSource.close();
+          showLoading(false);
+          showAlert('Lỗi kết nối: Không thể sync dữ liệu', 'error');
+          document.getElementById('syncProgress').style.display = 'none';
+        };
+      }
+
+      function displayResult(data, fromCache) {
+        document.getElementById('resPhone').textContent = data.phone;
+        document.getElementById('resLink').textContent = data.link_tts;
+        document.getElementById('resLink').href = data.link_tts;
+        document.getElementById('resPassword').textContent = data.password;
+        document.getElementById('resZalo').textContent = data.zalo_link || 'Chưa có';
+        document.getElementById('resZalo').href = data.zalo_link || '#';
+
+        // Hiển thị badge
+        if (fromCache) {
+          document.getElementById('cacheBadge').style.display = 'inline-block';
+          document.getElementById('liveBadge').style.display = 'none';
+        } else {
+          document.getElementById('cacheBadge').style.display = 'none';
+          document.getElementById('liveBadge').style.display = 'inline-block';
         }
 
-        async function checkCredentials() {
-            try {
-                const response = await fetch('/api/get-credentials');
-                const data = await response.json();
+        // Tạo message template
+        const message = `Chào em,
+Thầy đã nhận được đăng ký quan tâm của em đến Trường ĐH Đông Á. Thầy có liên hệ qua số điện thoại nhưng chưa kết nối được.
 
-                if (data.success) {
-                    document.getElementById('credentialsStatus').style.display = 'block';
-                    document.getElementById('email').value = data.credentials.email;
-                    document.getElementById('password').value = data.credentials.password;
-                }
-            } catch (error) {
-                console.error('Error checking credentials:', error);
-            }
-        }
-
-        async function saveCredentials() {
-            const email = document.getElementById('email').value.trim();
-            const password = document.getElementById('password').value.trim();
-
-            if (!email || !password) {
-                showAlert('Vui lòng nhập đầy đủ email và mật khẩu', 'error');
-                return;
-            }
-
-            try {
-                const response = await fetch('/api/save-credentials', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ email, password })
-                });
-
-                const data = await response.json();
-
-                if (data.success) {
-                    showAlert('✅ Đã lưu thông tin đăng nhập thành công!', 'success');
-                    document.getElementById('credentialsStatus').style.display = 'block';
-                    toggleConfig();
-                } else {
-                    showAlert(data.message || 'Có lỗi xảy ra', 'error');
-                }
-            } catch (error) {
-                showAlert('Lỗi kết nối: ' + error.message, 'error');
-            }
-        }
-
-        async function searchStudent() {
-            const phone = document.getElementById('phoneNumber').value.trim();
-
-            if (!phone) {
-                showAlert('Vui lòng nhập số điện thoại', 'error');
-                return;
-            }
-
-            showLoading(true);
-            hideResult();
-
-            try {
-                const response = await fetch('/api/search', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ phone })
-                });
-
-                const result = await response.json();
-
-                showLoading(false);
-
-                if (result.success) {
-                    displayResult(result.data, result.from_cache);
-                } else {
-                    showAlert(result.message || 'Không tìm thấy thông tin', 'error');
-                }
-            } catch (error) {
-                showLoading(false);
-                showAlert('Lỗi kết nối: ' + error.message, 'error');
-            }
-        }
-
-        async function syncAll() {
-            if (!confirm('Bạn có chắc muốn sync tất cả dữ liệu? Quá trình này có thể mất vài phút.')) {
-                return;
-            }
-
-            showLoading(true);
-            hideResult();
-
-            // Hiển thị progress box
-            document.getElementById('loadingText').textContent = 'Đang đăng nhập và lấy danh sách...';
-            document.getElementById('syncProgress').style.display = 'block';
-            document.getElementById('syncLog').innerHTML = '';
-
-            const eventSource = new EventSource('/api/sync-all-stream');
-
-            eventSource.onmessage = function(event) {
-                const data = JSON.parse(event.data);
-
-                if (data.type === 'init') {
-                    document.getElementById('loadingText').textContent = `Đã tìm thấy ${data.total} sinh viên. Đang xử lý...`;
-                    document.getElementById('progressCount').textContent = `0/${data.total}`;
-                }
-                else if (data.type === 'progress') {
-                    document.getElementById('progressCount').textContent = `${data.current}/${data.total}`;
-
-                    const logDiv = document.getElementById('syncLog');
-                    const logLine = document.createElement('div');
-
-                    if (data.status === 'processing') {
-                        logLine.innerHTML = `<span style="color: #ffc107;">⏳ [${data.current}/${data.total}] Đang xử lý: ${data.phone}</span>`;
-                    } else if (data.status === 'success') {
-                        logLine.innerHTML = `<span style="color: #28a745;">✓ [${data.current}/${data.total}] Đã lưu: ${data.phone}</span>`;
-                    } else if (data.status === 'error') {
-                        logLine.innerHTML = `<span style="color: #dc3545;">✗ [${data.current}/${data.total}] Lỗi: ${data.phone}</span>`;
-                    }
-
-                    logDiv.appendChild(logLine);
-                    // Auto scroll to bottom
-                    logDiv.scrollTop = logDiv.scrollHeight;
-                }
-                else if (data.type === 'complete') {
-                    eventSource.close();
-                    showLoading(false);
-                    showAlert(`✅ Hoàn thành! Đã sync ${data.total}/${data.processed} sinh viên`, 'success');
-                    document.getElementById('syncProgress').style.display = 'none';
-                }
-                else if (data.type === 'error') {
-                    eventSource.close();
-                    showLoading(false);
-                    showAlert('Lỗi: ' + data.message, 'error');
-                    document.getElementById('syncProgress').style.display = 'none';
-                }
-            };
-
-            eventSource.onerror = function(error) {
-                eventSource.close();
-                showLoading(false);
-                showAlert('Lỗi kết nối: Không thể sync dữ liệu', 'error');
-                document.getElementById('syncProgress').style.display = 'none';
-            };
-        }
-
-        function displayResult(data, fromCache) {
-            document.getElementById('resPhone').textContent = data.phone;
-            document.getElementById('resLink').textContent = data.link_tts;
-            document.getElementById('resLink').href = data.link_tts;
-            document.getElementById('resPassword').textContent = data.password;
-            document.getElementById('resZalo').textContent = data.zalo_link || 'Chưa có';
-            document.getElementById('resZalo').href = data.zalo_link || '#';
-
-            // Hiển thị badge
-            if (fromCache) {
-                document.getElementById('cacheBadge').style.display = 'inline-block';
-                document.getElementById('liveBadge').style.display = 'none';
-            } else {
-                document.getElementById('cacheBadge').style.display = 'none';
-                document.getElementById('liveBadge').style.display = 'inline-block';
-            }
-
-            // Tạo message template
-            const message = `Chào em,
-Cô đã nhận được đăng ký quan tâm của em đến Trường ĐH Đông Á. Cô có liên hệ qua số điện thoại nhưng chưa kết nối được.
-
-👉 Linkzalo ngành: ${data.zalo_link || '[Chưa có link zalo]'}
+👉 Link zalo ngành: ${data.zalo_link || '[Chưa có link zalo]'}
 
 👉 Đồng thời, em kiểm tra lại thông tin cá nhân đã đăng ký tại đây:
 
@@ -559,52 +995,55 @@ Mọi thắc mắc về hồ sơ hoặc ngành học, em có thể nhắn tin tr
 
 Thân mến!`;
 
-            document.getElementById('messageContent').textContent = message;
-            document.getElementById('result').style.display = 'block';
-        }
+        document.getElementById('messageContent').textContent = message;
+        document.getElementById('result').style.display = 'block';
+      }
 
-        function copyMessage() {
-            const messageContent = document.getElementById('messageContent').textContent;
-            const copyBtn = document.getElementById('copyBtn');
+      function copyMessage() {
+        const messageContent = document.getElementById('messageContent').textContent;
+        const copyBtn = document.getElementById('copyBtn');
 
-            navigator.clipboard.writeText(messageContent).then(() => {
-                copyBtn.textContent = '✅ Đã copy';
-                copyBtn.classList.add('copied');
-
-                setTimeout(() => {
-                    copyBtn.textContent = '📋 Copy';
-                    copyBtn.classList.remove('copied');
-                }, 2000);
-            }).catch(err => {
-                showAlert('Không thể copy: ' + err.message, 'error');
-            });
-        }
-
-        function showAlert(message, type) {
-            const alert = document.getElementById('alert');
-            alert.className = `alert alert-${type}`;
-            alert.textContent = message;
-            alert.style.display = 'block';
+        navigator.clipboard
+          .writeText(messageContent)
+          .then(() => {
+            copyBtn.textContent = '✅ Đã copy';
+            copyBtn.classList.add('copied');
 
             setTimeout(() => {
-                alert.style.display = 'none';
-            }, 5000);
-        }
+              copyBtn.textContent = '📋 Copy';
+              copyBtn.classList.remove('copied');
+            }, 2000);
+          })
+          .catch((err) => {
+            showAlert('Không thể copy: ' + err.message, 'error');
+          });
+      }
 
-        function showLoading(show) {
-            document.getElementById('loading').style.display = show ? 'block' : 'none';
-        }
+      function showAlert(message, type) {
+        const alert = document.getElementById('alert');
+        alert.className = `alert alert-${type}`;
+        alert.textContent = message;
+        alert.style.display = 'block';
 
-        function hideResult() {
-            document.getElementById('result').style.display = 'none';
-        }
+        setTimeout(() => {
+          alert.style.display = 'none';
+        }, 5000);
+      }
 
-        // Cho phép enter để tìm kiếm
-        document.getElementById('phoneNumber').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                searchStudent();
-            }
-        });
+      function showLoading(show) {
+        document.getElementById('loading').style.display = show ? 'block' : 'none';
+      }
+
+      function hideResult() {
+        document.getElementById('result').style.display = 'none';
+      }
+
+      // Cho phép enter để tìm kiếm
+      document.getElementById('phoneNumber').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+          searchStudent();
+        }
+      });
     </script>
-</body>
+  </body>
 </html>

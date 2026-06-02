@@ -144,8 +144,27 @@ def get_student_info(driver, phone):
                         except:
                             pass
 
+                        # Họ tên
+                        name = ''
+                        try:
+                            # Tìm thẻ b có text "Họ tên:" và lấy text tiếp theo
+                            name_element = driver.find_element(By.XPATH, '//b[contains(text(), "Họ tên:")]')
+                            parent_element = name_element.find_element(By.XPATH, './parent::*')
+                            full_text = parent_element.text
+                            # Extract name sau "Họ tên:"
+                            if 'Họ tên:' in full_text:
+                                name = full_text.split('Họ tên:')[1].strip().split('\n')[0].strip()
+                        except:
+                            try:
+                                # Fallback: thử tìm từ link
+                                name_elem = driver.find_element(By.CSS_SELECTOR, 'a[href*="ts_info"]')
+                                name = name_elem.text.strip()
+                            except:
+                                name = ''
+
                         return {
                             'phone': phone,
+                            'name': name,
                             'student_id': student_id,
                             'password': password,
                             'link_tts': link_tts,
@@ -202,6 +221,13 @@ def sync_all_students_with_progress(driver):
             try:
                 total_processed += 1
 
+                # Kiểm tra xem phone đã có trong cache chưa
+                if phone in students_data:
+                    # Skip nếu đã có data
+                    yield f"data: {json.dumps({'type': 'progress', 'current': idx, 'total': total, 'phone': phone, 'status': 'skipped'})}\n\n"
+                    total_success += 1
+                    continue
+
                 yield f"data: {json.dumps({'type': 'progress', 'current': idx, 'total': total, 'phone': phone, 'status': 'processing'})}\n\n"
 
                 driver.get(detail_url)
@@ -231,9 +257,28 @@ def sync_all_students_with_progress(driver):
                 except:
                     pass
 
+                # Họ tên
+                name = ''
+                try:
+                    # Tìm thẻ b có text "Họ tên:" và lấy text tiếp theo
+                    name_element = driver.find_element(By.XPATH, '//b[contains(text(), "Họ tên:")]')
+                    parent_element = name_element.find_element(By.XPATH, './parent::*')
+                    full_text = parent_element.text
+                    # Extract name sau "Họ tên:"
+                    if 'Họ tên:' in full_text:
+                        name = full_text.split('Họ tên:')[1].strip().split('\n')[0].strip()
+                except:
+                    try:
+                        # Fallback: thử tìm từ link
+                        name_elem = driver.find_element(By.CSS_SELECTOR, 'a[href*="ts_info"]')
+                        name = name_elem.text.strip()
+                    except:
+                        name = ''
+
                 # Lưu vào dict
                 students_data[phone] = {
                     'phone': phone,
+                    'name': name,
                     'student_id': student_id,
                     'password': password,
                     'link_tts': link_tts,
@@ -382,6 +427,52 @@ def get_creds():
     if creds:
         return jsonify({'success': True, 'credentials': creds})
     return jsonify({'success': False})
+
+@app.route('/api/get-students-list', methods=['GET'])
+def get_students_list():
+    """Lấy danh sách tất cả sinh viên từ cache"""
+    try:
+        students_data = load_data()
+        # Convert dict to list
+        students_list = list(students_data.values())
+        return jsonify({'success': True, 'students': students_list})
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)})
+
+@app.route('/api/import-json', methods=['POST'])
+def import_json():
+    """Import dữ liệu từ JSON hoặc parsed HTML"""
+    try:
+        data = request.json
+        students = data.get('data', [])
+
+        if not students:
+            return jsonify({'success': False, 'message': 'Không có dữ liệu để import'})
+
+        # Load data hiện tại
+        current_data = load_data()
+
+        # Merge data - nếu là list thì convert sang dict với phone làm key
+        if isinstance(students, list):
+            for student in students:
+                phone = student.get('phone')
+                if phone:
+                    # Merge với data cũ nếu có
+                    if phone in current_data:
+                        current_data[phone].update(student)
+                    else:
+                        current_data[phone] = student
+        elif isinstance(students, dict):
+            # Nếu là dict thì merge trực tiếp
+            current_data.update(students)
+
+        # Save
+        save_data(current_data)
+
+        return jsonify({'success': True, 'count': len(students) if isinstance(students, list) else len(students.keys())})
+
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)})
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5000)
